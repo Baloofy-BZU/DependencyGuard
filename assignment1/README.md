@@ -17,7 +17,7 @@ Replace the placeholders before submission. Add or remove rows to match the actu
 | --- | --- |
 | basel bahbouh | 1222263 |
 | Jehad hammad |  1222251|
-| Saed alamleh | **[IF APPLICABLE: student ID]** |
+| Saed alamleh | 1220276 |
 
 ## Description and problem statement
 

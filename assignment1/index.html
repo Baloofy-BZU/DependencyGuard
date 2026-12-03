@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B1120" />
+    <title>DependencyGuard</title>
+  </head>
+  <body>
+    <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 3.5 6.5v5c0 5 4 8.5 8.5 10 4.5-1.5 8.5-5 8.5-10v-5L12 3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+        <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+        <symbol id="icon-stack" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+        <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 5-6 7 6 7m8-14 6 7-6 7m-3-16-2 20"/></symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-11v2"/></symbol>
+        <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+      </defs>
+    </svg>
+    <a class="skip-link" href="#page-title">Skip to content</a>
+    <section id="welcome-screen" class="welcome-screen" aria-labelledby="welcome-title">
+      <div class="welcome-story">
+        <div class="brand"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg></span><span>DependencyGuard<small>OPEN SOURCE SECURITY</small></span></div>
+        <div class="welcome-copy">
+          <p class="eyebrow">VISIBILITY STARTS WITH YOUR DEPENDENCIES</p>
+          <h1 id="welcome-title">Understand the risk<br />in your dependencies<span class="accent">.</span></h1>
+          <p class="welcome-subtitle">Open Source Dependency Vulnerability Analyzer</p>
+          <p>Explore known vulnerabilities in the packages you use. Follow every request, inspect the evidence, and understand the results.</p>
+          <ul class="feature-list">
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span>Scan exact package versions across six ecosystems.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg><span>See the real REST API requests behind every finding.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-stack"/></svg><span>Parse dependency files locally in your browser.</span></li>
+          </ul>
+        </div>
+        <p class="welcome-footnote">A Web Services project <span aria-hidden="true">/</span> Vulnerability data from OSV</p>
+      </div>
+      <div class="welcome-form-area">
+        <div class="login-card">
+          <span class="tag">LOCAL DEMONSTRATION</span>
+          <h2>Welcome to your workspace</h2>
+          <p>Choose a display name to begin exploring.</p>
+          <form id="login-form">
+            <label for="display-name">Display name</label>
+            <input id="display-name" name="displayName" autocomplete="nickname" maxlength="40" required placeholder="Enter your display name" aria-describedby="login-help login-status" />
+            <p id="login-help" class="field-help">1–40 characters. No password or account required.</p>
+            <button class="primary wide" type="submit">Start Demo Session <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="divider"><span>or</span></div>
+          <button id="guest-login" class="secondary wide" type="button">Continue as Guest</button>
+          <p id="login-status" role="status"></p>
+          <div class="local-note"><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg><p>This is a local demo session, not real authentication. It does not verify identity, authorize access, or protect an account.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="application" class="app-shell" hidden>
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <a href="#overview" data-route="overview" class="brand"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg></span><span>DependencyGuard<small>DEPENDENCY ANALYSIS</small></span></a>
+        <button id="menu-toggle" class="secondary mobile-menu" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu <span aria-hidden="true">☰</span></button>
+        <nav id="primary-navigation" aria-label="Main navigation">
+          <p class="nav-label">WORKSPACE</p>
+          <a href="#overview" data-route="overview"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg>Overview</a>
+          <a href="#single" data-route="single"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>Single Package Scan</a>
+          <a href="#batch" data-route="batch"><svg class="icon" aria-hidden="true"><use href="#icon-stack"/></svg>Batch Dependency Scan</a>
+          <p class="nav-label">EXPLORE</p>
+          <a href="#inspector" data-route="inspector"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg>API Inspector <span id="nav-request-count" class="nav-count">0</span></a>
+          <a href="#about" data-route="about"><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg>About</a>
+        </nav>
+        <div class="sidebar-footer"><span class="tag">DEMO SESSION</span><p>Local workspace.<br />No account or authentication.</p></div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar"><p>Workspace <span aria-hidden="true">/</span> <span id="breadcrumb">Overview</span></p><div class="session-actions"><span id="session-avatar" class="avatar" aria-hidden="true"></span><span id="session-name"></span><button id="logout" class="quiet" type="button">Log out</button></div></header>
+        <main id="main-content">
+          <div class="page-heading"><div><p class="eyebrow">DEPENDENCYGUARD WORKSPACE</p><h1 id="page-title" tabindex="-1">Overview</h1><p id="page-description"></p></div><span class="tag">OSV REST API</span></div>
+          <p id="session-notice" class="notice" role="status" hidden></p>
+          <section data-page="overview" aria-labelledby="page-title">
+            <div class="metrics">
+              <article class="metric"><p>Completed scans</p><strong id="metric-scans">0</strong><small>In this page session</small></article>
+              <article class="metric"><p>Packages checked</p><strong id="metric-packages">—</strong><small>Latest completed scan</small></article>
+              <article class="metric"><p>Vulnerability records</p><strong id="metric-records">—</strong><small>Latest completed scan · not unique issues</small></article>
+              <article class="metric"><p>HTTP exchanges</p><strong id="metric-requests">0</strong><small>Captured application requests</small></article>
+            </div>
+            <div class="launch-grid">
+              <a href="#single" data-route="single" class="launch-card"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg></span><h2>Inspect a package</h2><p>Look up an exact release and explore its vulnerability records.</p><span class="text-link">Single package scan <span aria-hidden="true">→</span></span></a>
+              <a href="#batch" data-route="batch" class="launch-card"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-stack"/></svg></span><h2>Review your dependencies</h2><p>Build a package list or import a supported npm dependency file.</p><span class="text-link">Batch dependency scan <span aria-hidden="true">→</span></span></a>
+            </div>
+            <section class="panel"><div class="section-heading"><div><h2>Recent scans</h2><p>The latest 10 attempts in this page session.</p></div><span class="tag neutral">ACTUAL RESULTS ONLY</span></div><div id="recent-scans"></div></section>
+            <p class="field-help">Scan results and request history stay in memory and clear on reload or logout. Your demo display name can be restored after reload.</p>
+          </section>
+
+          <section data-page="single" hidden aria-labelledby="page-title">
+            <div class="notice">Scanning sends package names, ecosystems, and versions to OSV. No dependency packages are installed.</div>
+            <form id="single-form" class="panel">
+              <fieldset><legend>Package details</legend><div class="form-grid">
+                <div><label for="single-name">Package name</label><input id="single-name" name="name" required maxlength="300" value="lodash" /></div>
+                <div><label for="single-ecosystem">Ecosystem</label><select id="single-ecosystem" name="ecosystem" required></select></div>
+                <div><label for="single-version">Exact version</label><input id="single-version" name="version" required maxlength="200" value="4.17.15" aria-describedby="version-help" /></div>
+              </div><p id="version-help" class="field-help">Use an exact release, not a range or tag. Maven: groupId:artifactId. Go: module path and a version normally starting with v.</p><button type="submit" class="primary">Scan package <span aria-hidden="true">→</span></button></fieldset>
+            </form>
+            <p id="single-status" role="status" class="scan-status" data-state="idle">Ready to scan. Results will appear below.</p>
+            <div class="results-toolbar"><div><label for="single-search">Search records</label><input id="single-search" type="search" placeholder="ID, summary, alias, or package…" /></div><div><label for="single-severity">Severity availability</label><select id="single-severity"><option value="all">All records</option><option value="reported">Reported severity</option><option value="unknown">Unknown severity</option></select></div></div>
+            <p id="single-filter-status" class="field-help" role="status"></p><div id="single-results"></div>
+          </section>
+
+          <section data-page="batch" hidden aria-labelledby="page-title">
+            <div class="notice">Files are parsed locally and never uploaded. Scanning sends only extracted package names, ecosystems, and versions to OSV.</div>
+            <div class="batch-input-grid">
+              <form id="batch-add-form" class="panel"><fieldset><legend>Add a package</legend><label for="batch-name">Package name</label><input id="batch-name" name="name" required maxlength="300" placeholder="jinja2" /><div class="form-grid two"><div><label for="batch-ecosystem">Ecosystem</label><select id="batch-ecosystem" name="ecosystem" required></select></div><div><label for="batch-version">Exact version</label><input id="batch-version" name="version" required maxlength="200" placeholder="2.4.1" /></div></div><button type="submit" class="secondary">+ Add to queue</button></fieldset></form>
+              <div class="panel"><fieldset><legend>Import a dependency file</legend><p class="field-help">package-lock.json v2/v3 or exact npm versions in package.json.</p><label class="file-label" for="dependency-file">Choose a JSON dependency file<input id="dependency-file" type="file" accept=".json,application/json" aria-describedby="file-help" /></label><p id="file-help" class="field-help">Up to 2 MiB and 100 unique packages. Ranges, links, and unsupported sources are listed as skipped. Oversized lists are rejected in full.</p></fieldset><div id="import-report" role="status"></div></div>
+            </div>
+            <div class="panel"><fieldset><legend>Scan queue</legend><p id="queue-count" class="field-help">0 / 100 unique packages queued.</p><ul id="package-queue" class="package-queue"></ul><div class="button-row"><button id="scan-batch" type="button" class="primary">Scan queued packages <span aria-hidden="true">→</span></button><button id="clear-batch" type="button" class="quiet">Clear queue</button></div></fieldset></div>
+            <p id="batch-status" role="status" class="scan-status" data-state="idle">Add packages manually or import a dependency file.</p>
+            <div class="results-toolbar"><div><label for="batch-search">Search records</label><input id="batch-search" type="search" placeholder="ID, summary, alias, or package…" /></div><div><label for="batch-severity">Severity availability</label><select id="batch-severity"><option value="all">All records</option><option value="reported">Reported severity</option><option value="unknown">Unknown severity</option></select></div></div>
+            <p id="batch-filter-status" class="field-help" role="status"></p><div id="batch-results"></div>
+          </section>
+
+          <section data-page="inspector" hidden aria-labelledby="page-title">
+            <div class="notice">These are actual application HTTP exchanges, captured when each scan or detail operation finishes or fails. Pagination requests appear individually. No requests are generated by opening this page.</div>
+            <details class="panel learning-panel"><summary>Understand the Web Services behind a scan</summary><dl class="learning-grid">
+              <div><dt>GET & resources</dt><dd>GET retrieves a vulnerability resource. In /v1/vulns/{id}, the encoded ID is a path parameter identifying that record.</dd></div>
+              <div><dt>POST & JSON</dt><dd>POST sends package queries in a request body. JSON.stringify converts JavaScript objects to JSON text. The response text is parsed back into data.</dd></div>
+              <div><dt>CORS & preflight</dt><dd>OSV must permit this page’s origin. The browser may send an OPTIONS preflight for a JSON POST; this Inspector cannot observe that exchange. Use browser DevTools to inspect it.</dd></div>
+              <div><dt>Headers & timing</dt><dd>Request headers below are those explicitly set by this application. Browser-added headers are not captured. Response headers are only those Fetch exposes through CORS. Duration covers Fetch and body processing, not just server time.</dd></div>
+            </dl></details>
+            <div class="section-heading"><h2>Request history</h2><span id="inspector-count" class="tag neutral">0 exchanges</span></div><div id="request-history"></div>
+          </section>
+
+          <section data-page="about" hidden aria-labelledby="page-title">
+            <div class="about-grid"><article class="panel"><p class="eyebrow">THE PROJECT</p><h2>Know the dependencies you use.</h2><p>DependencyGuard queries known open source vulnerability records for exact package versions. It is a university Web Services project built with vanilla JavaScript and Vite.</p><p>OSV (Open Source Vulnerabilities) provides an open vulnerability database and REST API. This application uses its records as evidence; it does not analyze source code or execute dependency packages.</p><a href="https://osv.dev/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Explore OSV <span aria-hidden="true">↗</span></a></article>
+            <article class="panel"><p class="eyebrow">CLIENT–SERVER ARCHITECTURE</p><h2>A direct connection</h2><div class="architecture"><span>Browser UI</span><span aria-hidden="true">→</span><span>Native Fetch</span><span aria-hidden="true">→</span><span>OSV API</span></div><p>The browser validates inputs and parses files locally. The API module sends HTTPS requests directly to OSV and reads JSON responses. There is no application backend, database, or proxy.</p><p>Dependency files stay local. Queries send package identifiers and versions; detail requests send vulnerability IDs.</p></article></div>
+            <article class="panel"><h2>Three endpoints, one API</h2><p class="field-help">Base URL: <code>https://api.osv.dev/v1</code></p><div class="table-wrap" role="region" aria-label="API endpoints" tabindex="0"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">POST</span></td><td><code>/query</code></td><td>Query one package version; follow its page tokens.</td></tr><tr><td><span class="method">POST</span></td><td><code>/querybatch</code></td><td>Query multiple packages; preserve per-package pagination.</td></tr><tr><td><span class="method get">GET</span></td><td><code>/vulns/{id}</code></td><td>Retrieve the full record for a vulnerability ID.</td></tr></tbody></table></div></article>
+            <article class="panel"><h2>Scope & limitations</h2><ul class="prose-list"><li>Zero vulnerability records does not guarantee security. Counts describe records, not unique underlying vulnerabilities.</li><li>Missing severity is Unknown. Reported vectors are not converted into invented scores. Fixes are shown only for the matching package and may differ across release branches.</li><li>Imports support npm lockfile v2/v3 and exact package.json declarations. Maximum 2 MiB per file and 100 unique packages; local/workspace/Git dependencies and other file formats are unsupported.</li><li>Each HTTP request has a 30-second timeout. No automatic retry or whole-scan deadline is implemented. Each operation is limited to 100 HTTP requests; reaching that limit reports incomplete results. Failed pagination is never presented as complete.</li><li>Reference links are limited to approved HTTPS publishers. Their content is not independently verified.</li><li>The demo login stores a display name in sessionStorage. It provides no authentication, authorization, account protection, or security boundary. No password or credentials are collected.</li></ul></article>
+          </section>
+          <footer class="workspace-footer"><span>DependencyGuard · Open Source Dependency Vulnerability Analyzer</span><span>Zero records ≠ guaranteed security.</span></footer>
+        </main>
+      </div>
+    </div>
+    <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"><div class="dialog-header"><div><p class="eyebrow">VULNERABILITY RECORD</p><h2 id="detail-title"></h2></div><button id="close-details" class="secondary" type="button" autofocus>Close <span aria-hidden="true">×</span></button></div><p id="detail-package" class="field-help"></p><p id="detail-status" role="status"></p><div id="detail-body"></div></dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

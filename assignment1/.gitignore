@@ -1,0 +1,27 @@
+# Installed dependencies and generated builds
+node_modules/
+dist/
+
+# Local environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and temporary verification output
+*.log
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+*.tmp
+*.temp
+*.tsbuildinfo
+tmp/
+.tmp/
+
+# macOS metadata
+.DS_Store
+.AppleDouble
+._*
